@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>DiRa Glam House — Luxury Nail Studio · Edmonton</title>
+<meta name="description" content="Edmonton's premier luxury nail studio. Bespoke manicures, pedicures, nail art & more in a refined setting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   RESET & CUSTOM PROPERTIES
+══════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --header-h:72px;
+  --radius:24px;
+  --radius-sm:16px;
+  --radius-xs:10px;
+  --page-max:560px;
+}
+
+[data-theme="dark"]{
+  --bg:#0A0A0A;--bg2:#111;--bg3:#161616;
+  --surface:rgba(22,22,22,.65);--surface2:rgba(30,30,30,.7);--surface3:rgba(40,40,40,.5);
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);--border-accent:rgba(212,175,55,.2);
+  --text:#F4ECE1;--text2:rgba(244,236,225,.72);--muted:rgba(244,236,225,.38);
+  --accent:#D4AF37;--accent2:#C49B2A;--accent-soft:rgba(212,175,55,.15);--accent-glow:rgba(212,175,55,.08);
+  --card-shadow:0 8px 40px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.2);
+  --card-hover:0 20px 60px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.25);
+  --shimmer:rgba(255,255,255,.04);
+  --loading-bg:#0A0A0A;
+}
+
+[data-theme="light"]{
+  --bg:#FAF6F1;--bg2:#F3EDE5;--bg3:#FFF9F4;
+  --surface:rgba(255,255,255,.75);--surface2:rgba(255,252,248,.8);--surface3:rgba(255,245,238,.6);
+  --border:rgba(180,140,100,.1);--border2:rgba(180,140,100,.18);--border-accent:rgba(180,100,120,.2);
+  --text:#1A1210;--text2:rgba(26,18,16,.68);--muted:rgba(26,18,16,.38);
+  --accent:#B8556A;--accent2:#9E4258;--accent-soft:rgba(184,85,106,.12);--accent-glow:rgba(184,85,106,.06);
+  --card-shadow:0 8px 40px rgba(160,120,100,.08),0 1px 3px rgba(0,0,0,.03);
+  --card-hover:0 20px 60px rgba(160,120,100,.14),0 2px 8px rgba(0,0,0,.05);
+  --shimmer:rgba(255,255,255,.6);
+  --loading-bg:#FAF6F1;
+}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--text);
+  overflow-x:hidden;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  transition:background .6s var(--ease-smooth),color .6s var(--ease-smooth);
+}
+body.loading{overflow:hidden}
+
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ══════════════════════════════════════
+   LOADING SCREEN
+══════════════════════════════════════ */
+.loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--loading-bg);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;
+  transition:opacity .8s var(--ease-out-expo),visibility .8s;
+}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{
+  font-family:'Playfair Display',serif;font-weight:600;font-size:28px;
+  color:var(--text);opacity:0;
+  animation:loaderFadeUp .8s var(--ease-out-expo) .2s forwards;
+}
+.loader-logo span{color:var(--accent);font-style:italic}
+.loader-bar{
+  width:120px;height:2px;background:var(--border);border-radius:4px;overflow:hidden;
+  opacity:0;animation:loaderFadeUp .6s var(--ease-out-expo) .5s forwards;
+}
+.loader-bar::after{
+  content:'';display:block;width:0%;height:100%;background:var(--accent);border-radius:4px;
+  animation:loaderProgress 1.2s var(--ease-out-expo) .6s forwards;
+}
+@keyframes loaderFadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes loaderProgress{to{width:100%}}
+
+/* ══════════════════════════════════════
+   AMBIENT BACKGROUND
+══════════════════════════════════════ */
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ambient-orb{
+  position:absolute;border-radius:50%;
+  filter:blur(100px);will-change:transform;
+  animation:orbFloat 20s ease-in-out infinite;
+}
+.orb-1{width:55vw;height:55vw;top:-15%;left:-10%;background:radial-gradient(circle,var(--accent-glow),transparent 70%);opacity:.8}
+.orb-2{width:45vw;height:45vw;bottom:-8%;right:-12%;background:radial-gradient(circle,var(--accent-soft),transparent 70%);opacity:.6;animation-delay:7s}
+.orb-3{width:30vw;height:30vw;top:45%;left:55%;background:radial-gradient(circle,var(--accent-glow),transparent 70%);opacity:.5;animation-delay:14s}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(12px,-10px) scale(1.04)}
+  66%{transform:translate(-8px,8px) scale(.96)}
+}
+
+/* Grain */
+body::after{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.02;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ══════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════ */
+.page{
+  position:relative;z-index:10;
+  max-width:var(--page-max);margin:0 auto;
+  display:flex;flex-direction:column;min-height:100vh;
+  padding-bottom:100px;
+}
+section{padding:0 20px}
+
+/* ══════════════════════════════════════
+   HEADER
+══════════════════════════════════════ */
+.header{
+  position:sticky;top:12px;z-index:200;
+  height:var(--header-h);margin:12px 16px 0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  background:var(--surface);
+  backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--card-shadow);
+  transition:all .5s var(--ease-smooth);
+}
+.header.scrolled{
+  background:var(--surface2);
+  border-color:var(--border2);
+  box-shadow:0 4px 30px rgba(0,0,0,.2);
+}
+.logo{
+  font-family:'Playfair Display',serif;font-weight:600;font-size:19px;
+  color:var(--text);letter-spacing:.02em;
+  transition:color .5s;
+}
+.logo span{color:var(--accent);font-style:italic}
+.header-actions{display:flex;align-items:center;gap:16px}
+
+/* Theme Toggle */
+.theme-toggle{
+  width:46px;height:26px;border-radius:100px;
+  background:var(--bg2);border:1.5px solid var(--border2);
+  position:relative;transition:all .5s var(--ease-smooth);
+  display:flex;align-items:center;
+}
+.theme-toggle::after{
+  content:'';position:absolute;top:3px;left:3.5px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 2px 10px var(--accent-soft);
+  transition:all .5s var(--ease-spring);
+}
+[data-theme="light"] .theme-toggle::after{
+  left:calc(100% - 21.5px);
+}
+
+/* Hamburger */
+.hamburger{display:flex;flex-direction:column;gap:5px;padding:8px}
+.hamburger span{
+  display:block;width:22px;height:1.5px;
+  background:var(--text2);border-radius:4px;
+  transition:all .4s var(--ease-out-expo);
+  transform-origin:center;
+}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.active span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+
+/* Nav Drawer */
+.nav-overlay{
+  position:fixed;inset:0;z-index:190;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;
+  transition:opacity .4s var(--ease-smooth);
+}
+.nav-overlay.open{opacity:1;pointer-events:auto}
+.nav-drawer{
+  position:fixed;top:0;right:0;z-index:195;
+  width:min(300px,80vw);height:100%;
+  background:var(--surface2);
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border-left:1px solid var(--border);
+  padding:90px 36px 40px;
+  display:flex;flex-direction:column;gap:4px;
+  transform:translateX(100%);
+  transition:transform .5s var(--ease-out-expo);
+}
+.nav-drawer.open{transform:translateX(0)}
+.nav-close{
+  position:absolute;top:24px;right:24px;
+  font-size:22px;color:var(--muted);padding:8px;
+  transition:all .3s var(--ease-smooth);
+}
+.nav-close:hover{color:var(--accent);transform:rotate(90deg)}
+.nav-link{
+  font-family:'Playfair Display',serif;
+  font-weight:400;font-style:italic;font-size:24px;
+  color:var(--text2);padding:16px 0;
+  border-bottom:1px solid var(--border);
+  transition:all .3s var(--ease-smooth);
+  transform:translateX(20px);opacity:0;
+}
+.nav-drawer.open .nav-link{transform:translateX(0);opacity:1}
+.nav-drawer.open .nav-link:nth-child(2){transition-delay:.05s}
+.nav-drawer.open .nav-link:nth-child(3){transition-delay:.1s}
+.nav-drawer.open .nav-link:nth-child(4){transition-delay:.15s}
+.nav-drawer.open .nav-link:nth-child(5){transition-delay:.2s}
+.nav-drawer.open .nav-link:nth-child(6){transition-delay:.25s}
+.nav-link:hover{color:var(--accent);padding-left:8px}
+.nav-cta-link{
+  margin-top:28px;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:16px 32px;border-radius:100px;
+  background:var(--accent);color:var(--bg);
+  font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;
+  transition:all .4s var(--ease-smooth);
+  transform:translateY(10px);opacity:0;
+}
+.nav-drawer.open .nav-cta-link{transform:translateY(0);opacity:1;transition-delay:.3s}
+.nav-cta-link:hover{transform:scale(1.03)!important;box-shadow:0 8px 30px var(--accent-soft)}
+
+/* ══════════════════════════════════════
+   TICKER
+══════════════════════════════════════ */
+.ticker{
+  margin:16px 16px 0;padding:12px 0;overflow:hidden;
+  background:var(--accent);border-radius:var(--radius-xs);
+}
+.ticker-track{
+  display:flex;gap:40px;white-space:nowrap;
+  animation:marquee 28s linear infinite;
+}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{
+  font-weight:400;font-size:10px;letter-spacing:.35em;text-transform:uppercase;
+  color:rgba(10,10,10,.5);flex-shrink:0;
+}
+[data-theme="light"] .ticker-track span{color:rgba(255,255,255,.55)}
+.ticker-track span.hi{color:var(--bg);font-weight:600}
+[data-theme="light"] .ticker-track span.hi{color:#fff}
+@keyframes marquee{0%{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════════════════════════════════════
+   SECTION HEADERS
+══════════════════════════════════════ */
+.sec-header{text-align:center;margin-bottom:36px}
+.sec-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-weight:300;font-size:10px;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;
+}
+.sec-eyebrow::before,.sec-eyebrow::after{
+  content:'';width:20px;height:1px;background:var(--border2);
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-weight:500;font-style:italic;
+  font-size:clamp(28px,7vw,36px);
+  color:var(--text);line-height:1.15;
+}
+.sec-title em{font-style:italic;color:var(--accent);font-weight:600}
+
+/* ══════════════════════════════════════
+   CARD BASE
+══════════════════════════════════════ */
+.card{
+  background:var(--surface);
+  backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--card-shadow);
+  position:relative;overflow:hidden;
+  transition:all .5s var(--ease-smooth);
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border2),transparent);
+}
+.card:hover{
+  box-shadow:var(--card-hover);
+  border-color:var(--border-accent);
+  transform:translateY(-3px);
+}
+
+/* Shimmer effect on hover */
+.card::after{
+  content:'';position:absolute;top:0;left:-100%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,var(--shimmer),transparent);
+  transition:none;pointer-events:none;
+}
+.card:hover::after{
+  left:150%;
+  transition:left .8s var(--ease-out-expo);
+}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero{
+  padding:72px 24px 48px;text-align:center;
+  position:relative;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:100px;
+  background:var(--surface3);border:1px solid var(--border);
+  font-weight:300;font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:28px;
+  backdrop-filter:blur(10px);
+}
+.hero-badge .pulse{
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+  animation:pulse 2.5s ease-in-out infinite;
+  box-shadow:0 0 8px var(--accent-soft);
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-weight:500;font-size:clamp(40px,11vw,56px);
+  line-height:1.05;color:var(--text);
+  margin-bottom:20px;
+}
+.hero-title .accent{
+  display:block;font-style:italic;font-weight:700;
+  color:var(--accent);
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-tagline{
+  font-weight:300;font-size:clamp(13px,3.2vw,15px);
+  letter-spacing:.08em;color:var(--text2);
+  max-width:380px;margin:0 auto 32px;line-height:1.7;
+}
+.hero-actions{display:flex;flex-direction:column;align-items:center;gap:14px}
+
+/* Primary Button */
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:17px 40px;border-radius:100px;
+  background:var(--accent);color:var(--bg);
+  font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 4px 24px var(--accent-soft),0 0 0 0 var(--accent-soft);
+  transition:all .4s var(--ease-smooth);
+  position:relative;overflow:hidden;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 50%);
+  opacity:0;transition:opacity .4s;
+}
+.btn-primary:hover{
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 8px 36px var(--accent-soft),0 0 0 4px var(--accent-glow);
+}
+.btn-primary:hover::before{opacity:1}
+.btn-primary:active{transform:translateY(0) scale(.98)}
+
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text2);padding:8px 0;
+  transition:all .3s var(--ease-smooth);
+}
+.btn-ghost:hover{color:var(--accent)}
+.btn-ghost .arrow{transition:transform .3s var(--ease-spring)}
+.btn-ghost:hover .arrow{transform:translateX(4px)}
+
+/* Stats */
+.hero-stats{
+  display:flex;justify-content:center;gap:36px;
+  margin-top:40px;padding-top:28px;
+  border-top:1px solid var(--border);
+}
+.stat{text-align:center}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-weight:600;font-size:28px;color:var(--accent);
+  line-height:1;
+}
+.stat-label{
+  font-weight:200;font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);margin-top:6px;
+}
+
+/* ══════════════════════════════════════
+   ABOUT
+══════════════════════════════════════ */
+.about-section{padding-top:56px}
+.about-card{padding:36px 24px}
+.about-text{
+  font-weight:300;font-size:15px;line-height:1.8;
+  color:var(--text2);text-align:center;
+}
+.about-text strong{font-weight:500;color:var(--text)}
+.about-values{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-top:28px;
+}
+.value-item{
+  text-align:center;padding:20px 8px;
+  border-radius:var(--radius-sm);
+  background:var(--surface3);
+  border:1px solid var(--border);
+  transition:all .4s var(--ease-smooth);
+}
+.value-item:hover{
+  transform:translateY(-3px);
+  border-color:var(--border-accent);
+  box-shadow:0 8px 24px var(--accent-glow);
+}
+.value-icon{font-size:24px;margin-bottom:10px;display:block}
+.value-label{
+  font-weight:300;font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--text2);
+}
+
+/* ══════════════════════════════════════
+   SERVICES
+══════════════════════════════════════ */
+.services-section{padding-top:56px}
+.services-grid{display:flex;flex-direction:column;gap:14px}
+.srv-card{
+  display:flex;align-items:stretch;
+  border-radius:var(--radius);overflow:hidden;
+  background:var(--surface);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--border);
+  box-shadow:var(--card-shadow);
+  transition:all .5s var(--ease-smooth);
+  cursor:pointer;position:relative;
+}
+.srv-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border2),transparent);
+}
+.srv-card::after{
+  content:'';position:absolute;top:0;left:-100%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,var(--shimmer),transparent);
+  pointer-events:none;
+}
+.srv-card:hover{
+  box-shadow:var(--card-hover);transform:translateY(-3px);
+  border-color:var(--border-accent);
+}
+.srv-card:hover::after{left:150%;transition:left .8s var(--ease-out-expo)}
+.srv-img{
+  width:115px;min-height:140px;flex-shrink:0;
+  background:var(--bg2);position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.srv-img .srv-emoji{
+  font-size:40px;position:relative;z-index:2;
+  transition:transform .5s var(--ease-spring);
+}
+.srv-card:hover .srv-emoji{transform:scale(1.15) rotate(-5deg)}
+.srv-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--accent-glow),transparent);
+}
+.srv-body{
+  flex:1;padding:20px 20px 20px 18px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.srv-name{
+  font-family:'Playfair Display',serif;
+  font-weight:500;font-style:italic;font-size:18px;
+  color:var(--text);margin-bottom:5px;
+}
+.srv-desc{
+  font-weight:300;font-size:12.5px;line-height:1.65;
+  color:var(--muted);margin-bottom:12px;
+}
+.srv-meta{display:flex;align-items:center;gap:12px;font-size:12px}
+.srv-price{color:var(--accent);font-weight:600}
+.srv-dot{width:3px;height:3px;border-radius:50%;background:var(--border2)}
+.srv-time{color:var(--muted);font-weight:300}
+
+/* ══════════════════════════════════════
+   GALLERY
+══════════════════════════════════════ */
+.gallery-section{padding-top:56px}
+.gallery-scroll{
+  display:flex;gap:14px;overflow-x:auto;
+  padding:0 20px 20px;margin:0 -20px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.gallery-scroll::-webkit-scrollbar{display:none}
+.gal-item{
+  flex:0 0 190px;scroll-snap-align:start;
+  height:260px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;position:relative;overflow:hidden;
+  transition:all .5s var(--ease-smooth);
+  cursor:pointer;
+}
+.gal-item::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.5));
+  transition:opacity .4s;
+}
+.gal-item:hover{transform:scale(1.03)}
+.gal-item:hover::after{opacity:.8}
+.gal-label{
+  position:absolute;bottom:16px;left:16px;z-index:2;
+  font-family:'Playfair Display',serif;
+  font-weight:400;font-style:italic;font-size:14px;
+  color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5);
+  transform:translateY(6px);opacity:0;
+  transition:all .4s var(--ease-out-expo);
+}
+.gal-item:hover .gal-label{transform:translateY(0);opacity:1}
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════ */
+.testi-section{padding-top:56px}
+.testi-list{display:flex;flex-direction:column;gap:14px}
+.testi-card{
+  padding:28px 24px;position:relative;
+}
+.testi-card::after{
+  content:'';position:absolute;top:0;left:-100%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,var(--shimmer),transparent);
+  pointer-events:none;
+}
+.testi-card:hover::after{left:150%;transition:left .8s var(--ease-out-expo)}
+.testi-quote{
+  position:absolute;top:8px;left:18px;
+  font-family:'Playfair Display',serif;
+  font-size:72px;font-weight:700;
+  color:var(--accent);line-height:1;opacity:.08;
+  pointer-events:none;
+}
+.testi-stars{
+  font-size:13px;letter-spacing:3px;color:var(--accent);
+  margin-bottom:12px;
+}
+.testi-text{
+  font-weight:300;font-size:14px;line-height:1.75;
+  color:var(--text2);font-style:italic;
+  margin-bottom:16px;position:relative;
+}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--surface3);border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.testi-info .name{font-weight:500;font-size:13px;color:var(--text)}
+.testi-info .when{font-weight:200;font-size:10px;color:var(--muted);margin-top:1px}
+
+/* ══════════════════════════════════════
+   TRUST BADGES
+══════════════════════════════════════ */
+.trust-section{padding-top:40px}
+.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trust-badge{
+  text-align:center;padding:22px 10px;
+  border-radius:var(--radius-sm);
+  background:var(--surface);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  transition:all .4s var(--ease-smooth);
+}
+.trust-badge:hover{
+  transform:translateY(-3px);
+  border-color:var(--border-accent);
+  box-shadow:0 8px 24px var(--accent-glow);
+}
+.trust-icon{font-size:22px;margin-bottom:10px}
+.trust-num{
+  font-family:'Playfair Display',serif;
+  font-weight:600;font-size:24px;color:var(--accent);
+  line-height:1;
+}
+.trust-label{
+  font-weight:200;font-size:8px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);margin-top:6px;
+}
+
+/* ══════════════════════════════════════
+   BOOKING CTA
+══════════════════════════════════════ */
+.booking-section{padding-top:56px}
+.booking-card{
+  padding:48px 24px;text-align:center;
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--card-shadow);
+  position:relative;overflow:hidden;
+}
+.booking-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:.3;
+}
+.booking-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 120%,var(--accent-soft),transparent 60%);
+  pointer-events:none;
+}
+.booking-icon{font-size:36px;margin-bottom:16px;display:block}
+.booking-title{
+  font-family:'Playfair Display',serif;
+  font-weight:500;font-style:italic;font-size:clamp(26px,7vw,32px);
+  color:var(--text);margin-bottom:10px;
+}
+.booking-title em{color:var(--accent);font-weight:600}
+.booking-sub{
+  font-weight:300;font-size:14px;color:var(--muted);
+  margin-bottom:28px;line-height:1.7;max-width:360px;margin-left:auto;margin-right:auto;
+}
+.booking-methods{
+  display:flex;flex-direction:column;gap:10px;
+  max-width:300px;margin:0 auto;position:relative;z-index:2;
+}
+.bk-btn{
+  display:flex;align-items:center;gap:12px;
+  padding:15px 22px;border-radius:100px;
+  background:var(--surface3);border:1px solid var(--border);
+  transition:all .4s var(--ease-smooth);font-size:14px;
+  color:var(--text);
+}
+.bk-btn:hover{
+  background:var(--accent);color:var(--bg);
+  border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 8px 24px var(--accent-soft);
+}
+.bk-btn .bk-icon{font-size:18px;width:26px;text-align:center}
+.bk-btn .bk-label{font-weight:400;flex:1;text-align:left}
+.bk-btn .bk-arrow{font-size:12px;color:var(--muted);transition:all .3s}
+.bk-btn:hover .bk-arrow{color:var(--bg);transform:translateX(3px)}
+
+/* ══════════════════════════════════════
+   INFO / LOCATION
+══════════════════════════════════════ */
+.info-section{padding-top:56px}
+.info-card{padding:32px 24px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info-block{
+  padding:18px;border-radius:var(--radius-sm);
+  background:var(--surface3);border:1px solid var(--border);
+  transition:all .4s var(--ease-smooth);
+}
+.info-block:hover{border-color:var(--border-accent)}
+.info-block.full{grid-column:1/-1}
+.info-icon{font-size:20px;margin-bottom:10px}
+.info-label{
+  font-weight:200;font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:5px;
+}
+.info-value{
+  font-family:'Playfair Display',serif;
+  font-weight:500;font-style:italic;font-size:15px;
+  color:var(--text);line-height:1.55;
+}
+
+/* ══════════════════════════════════════
+   FAQ
+══════════════════════════════════════ */
+.faq-section{padding-top:56px}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{
+  border-radius:var(--radius-sm);overflow:hidden;
+  background:var(--surface);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  transition:all .4s var(--ease-smooth);
+}
+.faq-item:hover{border-color:var(--border2)}
+.faq-item.open{border-color:var(--border-accent)}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px;cursor:pointer;
+  font-weight:400;font-size:14px;color:var(--text);
+  transition:color .3s;
+}
+.faq-q:hover{color:var(--accent)}
+.faq-chevron{
+  font-size:12px;color:var(--muted);
+  transition:transform .4s var(--ease-spring);
+}
+.faq-item.open .faq-chevron{transform:rotate(180deg);color:var(--accent)}
+.faq-a{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .45s var(--ease-out-expo);
+}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-inner{overflow:hidden}
+.faq-a p{
+  padding:0 20px 18px;
+  font-weight:300;font-size:13px;line-height:1.75;color:var(--muted);
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+.footer{
+  margin-top:56px;padding:36px 24px 28px;
+  text-align:center;border-top:1px solid var(--border);
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-weight:600;font-size:22px;color:var(--text);margin-bottom:4px;
+}
+.footer-logo span{color:var(--accent);font-style:italic}
+.footer-tagline{
+  font-weight:200;font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:24px;
+}
+.social-row{display:flex;justify-content:center;gap:12px;margin-bottom:24px}
+.social-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--surface3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;transition:all .4s var(--ease-smooth);
+}
+.social-btn:hover{
+  background:var(--accent);border-color:var(--accent);
+  transform:translateY(-3px);box-shadow:0 6px 20px var(--accent-soft);
+}
+.footer-copy{
+  font-weight:200;font-size:10px;color:var(--muted);letter-spacing:.05em;
+}
+
+/* ══════════════════════════════════════
+   FIXED CTA
+══════════════════════════════════════ */
+.cta-fixed{
+  position:fixed;bottom:24px;left:50%;
+  transform:translate(-50%,80px);z-index:100;
+  background:var(--accent);color:var(--bg);
+  padding:16px 32px;border-radius:100px;
+  font-size:14px;font-weight:600;letter-spacing:.06em;
+  text-align:center;white-space:nowrap;
+  box-shadow:0 8px 30px rgba(0,0,0,.3),0 0 0 0 var(--accent-soft);
+  transition:all .5s var(--ease-out-expo);
+  opacity:0;pointer-events:none;
+}
+.cta-fixed.visible{
+  transform:translate(-50%,0);opacity:1;pointer-events:auto;
+}
+.cta-fixed:hover{
+  transform:translate(-50%,-2px) scale(1.03);
+  box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 4px var(--accent-glow);
+}
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════ */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .8s var(--ease-out-expo),transform .8s var(--ease-out-expo);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}
+.reveal-d4{transition-delay:.32s}
+.reveal-d5{transition-delay:.4s}
+
+/* Scale reveal variant */
+.reveal-scale{
+  opacity:0;transform:scale(.95);
+  transition:opacity .7s var(--ease-out-expo),transform .7s var(--ease-out-expo);
+}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:380px){
+  .hero-title{font-size:36px}
+  .hero-stats{gap:20px}
+  .info-grid{grid-template-columns:1fr}
+  .info-block.full{grid-column:auto}
+  .trust-row{gap:8px}
+  .trust-badge{padding:16px 6px}
+  .about-values{gap:8px}
+}
+@media(min-width:600px){
+  .page{max-width:520px}
+}
+</style>
+</head>
+<body class="loading">
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-logo"><span>DiRa</span> Glam House</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- Ambient -->
+<div class="ambient">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+</div>
+
+<div class="page">
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="logo"><span>DiRa</span> Glam House</div>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+      <button class="hamburger" id="menuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <div class="nav-overlay" id="navOverlay"></div>
+  <nav class="nav-drawer" id="navDrawer">
+    <button class="nav-close" id="navClose">✕</button>
+    <a href="#services" class="nav-link" data-nav>Services</a>
+    <a href="#gallery" class="nav-link" data-nav>Gallery</a>
+    <a href="#reviews" class="nav-link" data-nav>Reviews</a>
+    <a href="#faq" class="nav-link" data-nav>FAQ</a>
+    <a href="#info" class="nav-link" data-nav>Visit Us</a>
+    <a href="#booking" class="nav-cta-link" data-nav>Book Now</a>
+  </nav>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="hi">✦ Now Booking</span>
+      <span>Gel · Acrylic · Nail Art</span>
+      <span class="hi">✦ Edmonton's Finest</span>
+      <span>Gift Cards Available</span>
+      <span>Luxury Experience</span>
+      <span class="hi">✦ @DiRaGlamHouse</span>
+      <span class="hi">✦ Now Booking</span>
+      <span>Gel · Acrylic · Nail Art</span>
+      <span class="hi">✦ Edmonton's Finest</span>
+      <span>Gift Cards Available</span>
+      <span>Luxury Experience</span>
+      <span class="hi">✦ @DiRaGlamHouse</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge reveal">
+      <span class="pulse"></span>Accepting New Clients
+    </div>
+    <h1 class="hero-title reveal reveal-d1">
+      Bespoke Nails as
+      <span class="accent">Art.</span>
+    </h1>
+    <p class="hero-tagline reveal reveal-d2">An exclusive, 1-on-1 luxury nail experience — precision artistry, premium products, and a setting that speaks elegance.</p>
+    <div class="hero-actions reveal reveal-d3">
+      <a href="#booking" class="btn-primary">Book Your Session ✦</a>
+      <a href="#services" class="btn-ghost">Explore Services <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-stats reveal reveal-d4">
+      <div class="stat">
+        <div class="stat-num" data-count="2000">0</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="4.9" data-decimal="true">0</div>
+        <div class="stat-label">Star Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="6" data-suffix="+">0</div>
+        <div class="stat-label">Years Exp.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about-section">
+    <div class="card about-card reveal">
+      <div class="sec-header" style="padding-top:0">
+        <span class="sec-eyebrow">Welcome</span>
+        <h2 class="sec-title">The <em>DiRa</em> Difference</h2>
+      </div>
+      <p class="about-text">
+        At <strong>DiRa Glam House</strong>, every appointment is a curated experience — from the moment you arrive to the final topcoat. We combine <strong>precision artistry</strong> with the finest products to create nails that are a true reflection of you.
+      </p>
+      <div class="about-values">
+        <div class="value-item reveal-scale reveal-d1"><span class="value-icon">💎</span><span class="value-label">Premium</span></div>
+        <div class="value-item reveal-scale reveal-d2"><span class="value-icon">🤍</span><span class="value-label">Hygienic</span></div>
+        <div class="value-item reveal-scale reveal-d3"><span class="value-icon">✨</span><span class="value-label">Bespoke</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services-section" id="services">
+    <div class="sec-header reveal">
+      <span class="sec-eyebrow">Our Craft</span>
+      <h2 class="sec-title">Signature <em>Services</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="srv-card reveal reveal-d1">
+        <div class="srv-img"><span class="srv-emoji">💅</span></div>
+        <div class="srv-body">
+          <div class="srv-name">Gel Manicure</div>
+          <div class="srv-desc">Long-lasting, chip-free colour with a mirror-like finish</div>
+          <div class="srv-meta"><span class="srv-price">From $55</span><span class="srv-dot"></span><span class="srv-time">60 min</span></div>
+        </div>
+      </div>
+      <div class="srv-card reveal reveal-d2">
+        <div class="srv-img"><span class="srv-emoji">🌸</span></div>
+        <div class="srv-body">
+          <div class="srv-name">Acrylic Full Set</div>
+          <div class="srv-desc">Sculpted extensions with flawless shape &amp; strength</div>
+          <div class="srv-meta"><span class="srv-price">From $75</span><span class="srv-dot"></span><span class="srv-time">90 min</span></div>
+        </div>
+      </div>
+      <div class="srv-card reveal reveal-d3">
+        <div class="srv-img"><span class="srv-emoji">🎨</span></div>
+        <div class="srv-body">
+          <div class="srv-name">Luxury Nail Art</div>
+          <div class="srv-desc">Hand-painted designs, chrome, ombré &amp; 3D accents</div>
+          <div class="srv-meta"><span class="srv-price">From $90</span><span class="srv-dot"></span><span class="srv-time">120 min</span></div>
+        </div>
+      </div>
+      <div class="srv-card reveal reveal-d4">
+        <div class="srv-img"><span class="srv-emoji">🧖‍♀️</span></div>
+        <div class="srv-body">
+          <div class="srv-name">Spa Pedicure</div>
+          <div class="srv-desc">Hot towel wrap, exfoliation, massage &amp; perfect polish</div>
+          <div class="srv-meta"><span class="srv-price">From $65</span><span class="srv-dot"></span><span class="srv-time">75 min</span></div>
+        </div>
+      </div>
+      <div class="srv-card reveal reveal-d5">
+        <div class="srv-img"><span class="srv-emoji">💍</span></div>
+        <div class="srv-body">
+          <div class="srv-name">Bridal Package</div>
+          <div class="srv-desc">Your dream nails for the big day — trial included</div>
+          <div class="srv-meta"><span class="srv-price">From $150</span><span class="srv-dot"></span><span class="srv-time">Custom</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery-section" id="gallery">
+    <div class="sec-header reveal">
+      <span class="sec-eyebrow">Portfolio</span>
+      <h2 class="sec-title">The <em>Gallery</em></h2>
+    </div>
+    <div class="gallery-scroll">
+      <div class="gal-item reveal-scale" style="background:linear-gradient(135deg,#2a1a1a,#3d2020)">🌹<span class="gal-label">Rosy Ombré</span></div>
+      <div class="gal-item reveal-scale reveal-d1" style="background:linear-gradient(135deg,#1e1a2e,#2d2040)">🦋<span class="gal-label">Butterfly Art</span></div>
+      <div class="gal-item reveal-scale reveal-d2" style="background:linear-gradient(135deg,#2a2210,#3d3018)">☀️<span class="gal-label">Golden Hour</span></div>
+      <div class="gal-item reveal-scale reveal-d3" style="background:linear-gradient(135deg,#142218,#1a3020)">🍃<span class="gal-label">Sage Minimal</span></div>
+      <div class="gal-item reveal-scale reveal-d4" style="background:linear-gradient(135deg,#2a1520,#3d1a2d)">💎<span class="gal-label">Diamond Chrome</span></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testi-section" id="reviews">
+    <div class="sec-header reveal">
+      <span class="sec-eyebrow">Client Love</span>
+      <h2 class="sec-title">Rave <em>Reviews</em></h2>
+    </div>
+    <div class="testi-list">
+      <div class="testi-card card reveal">
+        <span class="testi-quote">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Absolutely stunning work every single time. The attention to detail is unmatched — I won't trust anyone else with my nails."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩🏽</div>
+          <div class="testi-info"><div class="name">Priya M.</div><div class="when">Regular since 2023</div></div>
+        </div>
+      </div>
+      <div class="testi-card card reveal reveal-d1">
+        <span class="testi-quote">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"My bridal nails were a dream. DiRa made the entire experience so luxurious and stress-free. My photos look incredible!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩🏻</div>
+          <div class="testi-info"><div class="name">Emma L.</div><div class="when">Bridal Client</div></div>
+        </div>
+      </div>
+      <div class="testi-card card reveal reveal-d2">
+        <span class="testi-quote">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Best nail studio in Edmonton, hands down. Clean, elegant, and the nail art is jaw-dropping every time."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩🏾</div>
+          <div class="testi-info"><div class="name">Aisha K.</div><div class="when">Google Review</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="trust-section">
+    <div class="trust-row">
+      <div class="trust-badge reveal reveal-d1">
+        <div class="trust-icon">🛡️</div>
+        <div class="trust-num">100%</div>
+        <div class="trust-label">Sanitized</div>
+      </div>
+      <div class="trust-badge reveal reveal-d2">
+        <div class="trust-icon">🏆</div>
+        <div class="trust-num">Top 5</div>
+        <div class="trust-label">In Edmonton</div>
+      </div>
+      <div class="trust-badge reveal reveal-d3">
+        <div class="trust-icon">🌿</div>
+        <div class="trust-num">Vegan</div>
+        <div class="trust-label">Products</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="booking-section" id="booking">
+    <div class="booking-card reveal">
+      <span class="booking-icon">✦</span>
+      <h2 class="booking-title">Ready for <em>Gorgeous?</em></h2>
+      <p class="booking-sub">Secure your spot at Edmonton's most loved nail studio. We can't wait to pamper you.</p>
+      <div class="booking-methods">
+        <a href="tel:+17801234567" class="bk-btn">
+          <span class="bk-icon">📞</span><span class="bk-label">Call (780) 123-4567</span><span class="bk-arrow">→</span>
+        </a>
+        <a href="https://instagram.com/DiRaGlamHouse" class="bk-btn" target="_blank" rel="noopener">
+          <span class="bk-icon">📸</span><span class="bk-label">DM on Instagram</span><span class="bk-arrow">→</span>
+        </a>
+        <a href="#" class="bk-btn">
+          <span class="bk-icon">📅</span><span class="bk-label">Book Online</span><span class="bk-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info -->
+  <section class="info-section" id="info">
+    <div class="card info-card reveal">
+      <div class="sec-header" style="padding-top:0">
+        <span class="sec-eyebrow">Find Us</span>
+        <h2 class="sec-title">Visit the <em>Studio</em></h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-block"><div class="info-icon">📍</div><div class="info-label">Address</div><div class="info-value">12345 Jasper Ave<br>Edmonton, AB</div></div>
+        <div class="info-block"><div class="info-icon">🕐</div><div class="info-label">Hours</div><div class="info-value">Tue – Sat<br>10 am – 7 pm</div></div>
+        <div class="info-block full"><div class="info-icon">🚗</div><div class="info-label">Parking</div><div class="info-value">Free street parking &amp; rear lot available</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="sec-header reveal">
+      <span class="sec-eyebrow">Good to Know</span>
+      <h2 class="sec-title">Common <em>Questions</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q">Do I need to book in advance?<span class="faq-chevron">▾</span></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Yes — we're appointment-only to ensure every client receives our full attention. We recommend booking at least 3–5 days ahead, especially for weekends.</p></div></div>
+      </div>
+      <div class="faq-item reveal reveal-d1">
+        <div class="faq-q">What's your cancellation policy?<span class="faq-chevron">▾</span></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>We kindly ask for 48 hours' notice. The deposit is non-refundable for late cancellations or no-shows.</p></div></div>
+      </div>
+      <div class="faq-item reveal reveal-d2">
+        <div class="faq-q">Do you offer group bookings?<span class="faq-chevron">▾</span></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Absolutely! Bridal parties, birthdays &amp; girls' nights are our specialty. Contact us for custom group packages and pricing.</p></div></div>
+      </div>
+      <div class="faq-item reveal reveal-d3">
+        <div class="faq-q">Are your products cruelty-free?<span class="faq-chevron">▾</span></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Yes. We exclusively use vegan, cruelty-free, and 10-free formulas from top professional brands. Your health and comfort come first.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo"><span>DiRa</span> Glam House</div>
+    <div class="footer-tagline">Luxury Nail Studio · Edmonton</div>
+    <div class="social-row">
+      <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+      <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+      <a href="#" class="social-btn" aria-label="Facebook">💬</a>
+    </div>
+    <div class="footer-copy">© 2026 DiRa Glam House. Crafted with 🤍 in Edmonton.</div>
+  </footer>
+
+</div>
+
+<!-- Fixed CTA -->
+<a href="#booking" class="cta-fixed" id="ctaFixed">Book Your Session ✦</a>
+
+<script>
+(() => {
+  // ─── Loading Screen ───
+  const loader = document.getElementById('loader');
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      loader.classList.add('done');
+      document.body.classList.remove('loading');
+    }, 1800);
+  });
+  // Fallback
+  setTimeout(() => {
+    loader.classList.add('done');
+    document.body.classList.remove('loading');
+  }, 3000);
+
+  // ─── Theme Toggle ───
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const stored = localStorage.getItem('dira-theme');
+  if (stored) html.setAttribute('data-theme', stored);
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('dira-theme', next);
+  });
+
+  // ─── Header Scroll ───
+  const header = document.getElementById('header');
+  const ctaFixed = document.getElementById('ctaFixed');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        header.classList.toggle('scrolled', window.scrollY > 30);
+        ctaFixed.classList.toggle('visible', window.scrollY > 600);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // ─── Mobile Nav ───
+  const menuBtn = document.getElementById('menuBtn');
+  const navOverlay = document.getElementById('navOverlay');
+  const navDrawer = document.getElementById('navDrawer');
+  const navClose = document.getElementById('navClose');
+  const navLinks = document.querySelectorAll('[data-nav]');
+
+  function openNav() {
+    navOverlay.classList.add('open');
+    navDrawer.classList.add('open');
+    menuBtn.classList.add('active');
+  }
+  function closeNav() {
+    navOverlay.classList.remove('open');
+    navDrawer.classList.remove('open');
+    menuBtn.classList.remove('active');
+  }
+  menuBtn.addEventListener('click', () => navDrawer.classList.contains('open') ? closeNav() : openNav());
+  navClose.addEventListener('click', closeNav);
+  navOverlay.addEventListener('click', closeNav);
+  navLinks.forEach(l => l.addEventListener('click', closeNav));
+
+  // ─── FAQ ───
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // ─── Scroll Reveal ───
+  const revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // ─── Counter Animation ───
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObs.observe(c));
+
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.count);
+    const isDecimal = el.dataset.decimal === 'true';
+    const suffix = el.dataset.suffix || '';
+    const duration = 1600;
+    const start = performance.now();
+
+    function easeOutExpo(t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeOutExpo(progress);
+      const current = eased * target;
+
+      if (isDecimal) {
+        el.textContent = current.toFixed(1);
+      } else if (target >= 1000) {
+        el.textContent = Math.round(current / 100) / 10 + 'k+';
+      } else {
+        el.textContent = Math.round(current) + suffix;
+      }
+
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // ─── Smooth Anchor Scroll ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
